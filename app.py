@@ -13,7 +13,11 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
-html, body, .stApp, [class*="st-"] {font-family: 'Nunito', system-ui, sans-serif;}
+.stApp, .stApp p, .stApp label, .stApp input, .stApp textarea, .stApp button, .stApp li,
+.stApp h1, .stApp h2, .stApp h3, .stApp div[data-testid="stMarkdownContainer"] {font-family: 'Nunito', system-ui, sans-serif;}
+[data-testid="stIconMaterial"], span[class*="material-symbols"], .material-icons {
+    font-family: 'Material Symbols Rounded', 'Material Symbols Outlined', 'Material Icons' !important;
+}
 
 /* ---------- фон ---------- */
 [data-testid="stAppViewContainer"], .stApp {
@@ -39,7 +43,8 @@ html, body, .stApp, [class*="st-"] {font-family: 'Nunito', system-ui, sans-serif
 @keyframes pop {0% {opacity: 0; transform: translateY(14px) scale(.96);} 100% {opacity: 1; transform: none;}}
 
 [data-testid="stHeader"] {background: transparent;}
-.block-container {max-width: 640px; padding-top: 1.6rem;}
+[data-testid="stToolbar"], [data-testid="stDecoration"], footer {display: none !important;}
+.block-container {max-width: 640px; padding-top: 3rem;}
 
 /* ---------- текст ---------- */
 .stApp, .stApp p, .stApp label, .stApp span, .stApp li, .stApp h1, .stApp h2, .stApp h3,
@@ -132,6 +137,30 @@ div[role="radiogroup"] label {background: rgba(255,255,255,.7); padding: 6px 14p
     color: #b06fd0;}
 .itemcard .iname {font-weight: 700; color: #3b2a52; flex: 1;}
 .itemcard .inote {font-size: .75rem; color: #a08ab8; display: block; font-weight: 600;}
+
+/* ---------- исправления ---------- */
+.stTabs [role="tablist"] {border-bottom: 0 !important; box-shadow: none !important; gap: 10px;}
+.stTabs [role="tablist"] > div:not([role="tab"]) {display: none !important;}
+.stTabs button[role="tab"] {
+    flex: 1; justify-content: center; overflow: hidden; border-radius: 18px !important;
+    border: 1px solid rgba(255,255,255,.85) !important; background: rgba(255,255,255,.55) !important;
+}
+.stTabs button[role="tab"][aria-selected="true"] {background: #ffffff !important; box-shadow: 0 6px 18px rgba(138,88,214,.28);}
+.stTabs button[role="tab"] p {color: #6a3fa8 !important; font-weight: 800;}
+
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"] {
+    background-color: #ffffff !important; border-radius: 14px !important;
+}
+[data-baseweb="select"] *, [data-baseweb="input"] input, [data-baseweb="base-input"] input, textarea {
+    color: #3b2a52 !important; -webkit-text-fill-color: #3b2a52 !important;
+}
+[data-baseweb="select"] svg {fill: #8a58d6 !important;}
+input::placeholder {color: #a08ab8 !important; -webkit-text-fill-color: #a08ab8 !important;}
+[data-testid="stNumberInput"] button {background: #f1e6fb !important;}
+[data-testid="stNumberInput"] button svg {fill: #6a3fa8 !important;}
+[data-testid="stFileUploader"] section button, [data-testid="stFileUploader"] section button * {color: #ffffff !important;}
+[data-testid="stFileUploader"] section small, [data-testid="stFileUploader"] section span {color: #7a6592 !important;}
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {color: #3b2a52 !important;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -410,5 +439,6 @@ with tab1:
     with st.expander("О модели"):
         st.write(f"KNN, k = {K}, точность на тесте {ACC * 100:.1f} %")
         st.line_chart(pd.Series(SCORES, name="Точность"))
+
 
 
