@@ -411,3 +411,4 @@ with tab1:
         st.write(f"KNN, k = {K}, точность на тесте {ACC * 100:.1f} %")
         st.line_chart(pd.Series(SCORES, name="Точность"))
 
+
