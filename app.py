@@ -7,7 +7,133 @@ from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 
-st.set_page_config(page_title="WeatherWear", page_icon="🌤")
+st.set_page_config(page_title="WeatherWear", page_icon="🌸")
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+html, body, .stApp, [class*="st-"] {font-family: 'Nunito', system-ui, sans-serif;}
+
+/* ---------- фон ---------- */
+[data-testid="stAppViewContainer"], .stApp {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(240, 166, 202, 0.55) 0, transparent 38%),
+        radial-gradient(circle at 92% 22%, rgba(177, 140, 235, 0.50) 0, transparent 40%),
+        radial-gradient(circle at 20% 92%, rgba(201, 167, 240, 0.55) 0, transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(255, 199, 225, 0.60) 0, transparent 40%),
+        linear-gradient(160deg, #f6edfd 0%, #fdeef7 50%, #efe4fc 100%);
+    background-attachment: fixed;
+}
+.stApp::before {
+    content: "🌸"; position: fixed; top: 70px; left: -14px; font-size: 64px; opacity: .35;
+    pointer-events: none; animation: sway 7s ease-in-out infinite; z-index: 0;
+}
+.stApp::after {
+    content: "🪻"; position: fixed; bottom: 40px; right: -8px; font-size: 70px; opacity: .35;
+    pointer-events: none; animation: sway 9s ease-in-out infinite reverse; z-index: 0;
+}
+@keyframes sway {0%,100% {transform: rotate(-8deg) translateY(0);} 50% {transform: rotate(8deg) translateY(-14px);}}
+@keyframes shimmer {0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;}}
+@keyframes floaty {0%,100% {transform: translateY(0);} 50% {transform: translateY(-8px);}}
+@keyframes pop {0% {opacity: 0; transform: translateY(14px) scale(.96);} 100% {opacity: 1; transform: none;}}
+
+[data-testid="stHeader"] {background: transparent;}
+.block-container {max-width: 640px; padding-top: 1.6rem;}
+
+/* ---------- текст ---------- */
+.stApp, .stApp p, .stApp label, .stApp span, .stApp li, .stApp h1, .stApp h2, .stApp h3,
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] {color: #3b2a52 !important;}
+h2, h3 {color: #6a3fa8 !important; font-family: 'Playfair Display', serif !important; font-weight: 700 !important;}
+
+/* ---------- шапка ---------- */
+.hero {
+    position: relative; overflow: hidden; text-align: center; padding: 30px 16px 26px; border-radius: 30px;
+    background: linear-gradient(120deg, #7f4fd0, #b36fdc, #f09ac6, #b36fdc, #7f4fd0);
+    background-size: 300% 300%; animation: shimmer 10s ease infinite;
+    box-shadow: 0 14px 40px rgba(127, 79, 208, .35), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.hero::before {content: "🌸"; position: absolute; left: 14px; top: 10px; font-size: 30px; animation: floaty 5s ease-in-out infinite;}
+.hero::after {content: "🌷"; position: absolute; right: 14px; bottom: 10px; font-size: 30px; animation: floaty 6s ease-in-out infinite reverse;}
+.hero h1 {
+    color: #ffffff !important; margin: 0; font-family: 'Playfair Display', serif !important;
+    font-size: 2.4rem; font-weight: 800; letter-spacing: .5px; text-shadow: 0 3px 14px rgba(70, 20, 120, .35);
+}
+.hero p {color: #fff0fa !important; margin: 6px 0 0; font-size: 1rem; font-weight: 600;}
+.petals {text-align: center; letter-spacing: 10px; font-size: 1.15rem; margin: 10px 0 14px;}
+
+/* ---------- кнопки ---------- */
+.stButton > button, .stDownloadButton > button {
+    width: 100%; background: linear-gradient(135deg, #8a58d6, #c26fcf 60%, #ee8fc0); color: #ffffff !important;
+    border: 0; border-radius: 18px; padding: .75rem 1rem; font-weight: 800; font-size: 1.05rem;
+    box-shadow: 0 8px 20px rgba(138, 88, 214, .38); transition: all .2s ease;
+}
+.stButton > button p, .stDownloadButton > button p {color: #ffffff !important; font-weight: 800;}
+.stButton > button:hover, .stDownloadButton > button:hover {transform: translateY(-2px); box-shadow: 0 12px 26px rgba(138, 88, 214, .5); border: 0;}
+.stButton > button:active {transform: scale(.98);}
+
+/* ---------- вкладки ---------- */
+.stTabs [data-baseweb="tab-list"] {gap: 10px; background: transparent;}
+.stTabs [data-baseweb="tab"] {
+    flex: 1; justify-content: center; background: rgba(255,255,255,.55); border-radius: 18px; padding: 12px 10px;
+    font-weight: 800; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.8);
+}
+.stTabs [aria-selected="true"] {background: #ffffff; box-shadow: 0 6px 18px rgba(138, 88, 214, .28);}
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {display: none;}
+
+/* ---------- поля ---------- */
+div[data-baseweb="input"], div[data-baseweb="select"] > div, [data-testid="stNumberInput"] div[data-baseweb="input"] {
+    background: rgba(255,255,255,.92) !important; border-radius: 14px !important; border: 1px solid #e4d2f5 !important;
+}
+input, textarea {color: #3b2a52 !important;}
+div[data-baseweb="popover"] div, div[data-baseweb="popover"] li, div[data-baseweb="popover"] span {color: #3b2a52 !important;}
+div[data-baseweb="popover"] ul {background: #ffffff !important;}
+div[role="radiogroup"] label {background: rgba(255,255,255,.7); padding: 6px 14px; border-radius: 14px; margin-right: 6px;}
+[data-baseweb="tag"] {background: #8a58d6 !important; border-radius: 10px !important;}
+[data-baseweb="tag"] span {color: #ffffff !important;}
+
+/* ---------- карточки ---------- */
+[data-testid="stExpander"] {
+    background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9); border-radius: 20px;
+    backdrop-filter: blur(10px); box-shadow: 0 6px 22px rgba(138, 88, 214, .12);
+}
+[data-testid="stFileUploader"] section {
+    background: rgba(255,255,255,.7); border: 2px dashed #c9a6e6; border-radius: 20px;
+}
+[data-testid="stFileUploader"] section button {background: #8a58d6; color: #fff !important; border-radius: 12px;}
+[data-testid="stImage"] img {border-radius: 20px; box-shadow: 0 8px 22px rgba(124, 77, 189, .25); border: 3px solid #ffffff;}
+[data-testid="stCaptionContainer"] {text-align: center;}
+
+/* карточка погоды */
+.wcard {
+    animation: pop .6s ease both; text-align: center; padding: 24px 16px; margin: 14px 0; border-radius: 28px;
+    background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(255,235,248,.7));
+    border: 1px solid rgba(255,255,255,.95); backdrop-filter: blur(12px);
+    box-shadow: 0 14px 36px rgba(138, 88, 214, .22);
+}
+.wcard .wemoji {font-size: 64px; line-height: 1; animation: floaty 4s ease-in-out infinite;}
+.wcard .wtemp {font-family: 'Playfair Display', serif; font-size: 58px; font-weight: 800; color: #6a3fa8; line-height: 1.1;}
+.wcard .wname {display: inline-block; margin: 8px 0 10px; padding: 6px 18px; border-radius: 30px; color: #fff;
+    font-weight: 800; background: linear-gradient(135deg, #8a58d6, #ee8fc0);}
+.wcard .wmeta {font-size: .92rem; color: #7a6592; font-weight: 600; line-height: 1.6;}
+
+/* заголовок раздела */
+.sect {font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: #6a3fa8;
+    margin: 18px 0 8px; text-align: center;}
+.sect::before, .sect::after {content: " ✿ "; color: #e39bc6;}
+
+/* карточка вещи */
+.itemcard {
+    animation: pop .5s ease both; display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin: 8px 0;
+    border-radius: 20px; background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.95);
+    box-shadow: 0 6px 18px rgba(138, 88, 214, .14);
+}
+.itemcard .ipart {min-width: 112px; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+    color: #b06fd0;}
+.itemcard .iname {font-weight: 700; color: #3b2a52; flex: 1;}
+.itemcard .inote {font-size: .75rem; color: #a08ab8; display: block; font-weight: 600;}
+</style>
+""", unsafe_allow_html=True)
 
 FEATURES = ["temp_c", "feels_like_c", "wind_ms", "humidity", "precipitation"]
 CLASS_NAMES = {
@@ -166,9 +292,14 @@ def to_thumb(file):
     return buf.getvalue()
 
 
-st.title("🌤 WeatherWear")
-st.caption("Подбор образа по погоде из вашего собственного гардероба (алгоритм KNN)")
-tab1, tab2 = st.tabs(["Подобрать образ", "Мой гардероб"])
+st.markdown("""
+<div class="hero">
+  <h1>WeatherWear</h1>
+  <p>Твой идеальный образ по погоде, из твоего гардероба</p>
+</div>
+<div class="petals">🌷 🌸 💜 🌺 🪻</div>
+""", unsafe_allow_html=True)
+tab1, tab2 = st.tabs(["🌸 Подобрать образ", "👗 Мой гардероб"])
 
 # ---------- Вкладка 2: гардероб ----------
 with tab2:
@@ -242,10 +373,19 @@ with tab1:
         cls = int(model.predict(x_s)[0])
         proba = model.predict_proba(x_s)[0]
 
-        st.subheader(CLASS_NAMES[cls])
-        st.write(f"{weather['city']}: {weather['temp']:.1f} °C, ощущается как {weather['feels']:.1f} °C, "
-                 f"ветер {weather['wind']:.1f} м/с, влажность {weather['hum']:.0f} %, "
-                 f"осадки: {'да' if weather['prec'] else 'нет'}")
+        CLASS_EMOJI = {0: "☀️", 1: "🌤", 2: "🍃", 3: "☔", 4: "❄️"}
+        place = f"{weather['city']} · " if weather["city"] != "—" else ""
+        prec = "осадки" if weather["prec"] else "без осадков"
+        st.markdown(f"""
+<div class="wcard">
+  <div class="wemoji">{CLASS_EMOJI[cls]}</div>
+  <div class="wtemp">{weather['temp']:.0f}°</div>
+  <div class="wname">{CLASS_NAMES[cls]}</div>
+  <div class="wmeta">{place}ощущается как {weather['feels']:.0f}°<br>
+  ветер {weather['wind']:.1f} м/с · влажность {weather['hum']:.0f} % · {prec}</div>
+</div>
+<div class="sect">Твой образ</div>
+""", unsafe_allow_html=True)
 
         default = build_outfit(cls, occasion, WARDROBE)
         for part in PARTS:
@@ -257,7 +397,10 @@ with tab1:
                 st.image(mine[names.index(pick)]["img"], width=160)
             elif part in default:
                 note = " (в вашем гардеробе подходящей вещи нет)" if ss.wardrobe else ""
-                st.markdown(f"**{part}:** {default[part]}{note}")
+                st.markdown(f'<div class="itemcard"><span class="ipart">{part}</span>'
+                            f'<span class="iname">{default[part]}'
+                            f'<span class="inote">{note.strip(" ()")}</span></span></div>',
+                            unsafe_allow_html=True)
 
         with st.expander("Голоса соседей"):
             for c, p in zip(model.classes_, proba):
@@ -267,3 +410,4 @@ with tab1:
     with st.expander("О модели"):
         st.write(f"KNN, k = {K}, точность на тесте {ACC * 100:.1f} %")
         st.line_chart(pd.Series(SCORES, name="Точность"))
+
